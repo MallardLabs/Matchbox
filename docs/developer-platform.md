@@ -453,10 +453,7 @@ prompt), rotate and revoke it, open `/admin`.
    ```
 
    Test and live keys both read `mezo` and `mezo-testnet` (profiles are on
-   `mezo`); live keys get higher rate limits. Live keys need the live
-   environment approved: a submission
-   for `gauge-profiles:read` alone is auto-approved when the owner email is
-   verified, the app has a website URL and the app is `active`.
+   `mezo`); live keys get higher rate limits. Neither needs a review.
 
 5. Sign in with Matchbox: register redirect URIs on the environment (test
    accepts `https://` and `http://localhost` / `http://127.0.0.1`; live

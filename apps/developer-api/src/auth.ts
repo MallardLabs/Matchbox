@@ -75,6 +75,9 @@ function deny(code: ErrorCode, message: string): KeyEvaluation {
 /**
  * Applies every per-request rule to a verified key record. Pure, so the
  * cached record is re-evaluated on each request (expiry, origin, IP).
+ * Live keys follow the same rules as test keys: `/v1` serves public data,
+ * so a live environment needs no review before its keys work. Only Discord
+ * scopes, which this API never serves, go to staff.
  */
 export function evaluateKey(
   record: ApiKeyRecord,
@@ -97,14 +100,6 @@ export function evaluateKey(
   }
   if (record.app.status === "suspended" || record.app.status === "retired") {
     return deny("forbidden", "This app is not active.")
-  }
-  if (record.environment.kind === "live") {
-    if (record.environment.reviewState !== "approved") {
-      return deny("forbidden", "The live environment is not approved yet.")
-    }
-    if (!record.environment.approvedScopes.includes("gauge-profiles:read")) {
-      return deny("forbidden", "Gauge profile access is not approved.")
-    }
   }
   if (record.key.kind === "publishable") {
     if (request.origin === null || !record.origins.includes(request.origin)) {

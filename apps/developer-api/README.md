@@ -87,8 +87,8 @@ Durable Object `RATE_LIMITER` → `RateLimiter` from
   reset) with `RateLimiter.peek()` through a cross-script Durable Object
   binding; peeking never consumes. 429s land in the request log with error
   code `rate_limited`.
-- Live keys need `review_state = approved` with `gauge-profiles:read` in
-  `approved_scopes` and an `active`/`restricted` app.
+- Live keys follow the same rules as test keys: no review and no approved
+  scope needed. Suspended or retired apps get 403.
 - `last_used_at` is written at most once per key per 5 min (`waitUntil`).
 
 ## Request log
