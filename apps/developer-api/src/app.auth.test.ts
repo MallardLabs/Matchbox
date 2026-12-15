@@ -337,18 +337,16 @@ describe("API key auth", () => {
       status: 200,
     },
     {
-      name: "unapproved live environment",
+      name: "live environment never reviewed",
       key: keys.skLiveUnapproved,
       path: mainnetList,
-      status: 403,
-      code: "forbidden",
+      status: 200,
     },
     {
-      name: "approved live environment without gauge-profiles:read",
+      name: "live environment without gauge-profiles:read",
       key: keys.skLiveNoScope,
       path: mainnetList,
-      status: 403,
-      code: "forbidden",
+      status: 200,
     },
     {
       name: "suspended app",

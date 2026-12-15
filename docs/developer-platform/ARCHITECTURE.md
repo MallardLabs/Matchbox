@@ -403,8 +403,9 @@ Rules:
 - Publishable keys: `Origin` must match a registered origin, else
   `403 origin_not_allowed`. Secret keys: rejected when an `Origin` header is
   present (browser use), optional CIDR allowlist on `CF-Connecting-IP`.
-- Live keys require environment `review_state = approved` and app
-  `status = active` (restricted apps keep read access at development limits).
+- Live keys need no review: like test keys, they work while the app is
+  `active` or `restricted` (restricted apps keep read access at development
+  limits). Only Discord scopes go to staff review.
 - Key verification: look up by prefix, constant-time compare HMAC. Cache the
   verified policy in-isolate for 15 s (revocation latency ≤ 15 s, documented).
 - Responses: `ETag` (weak hash of body), honour `If-None-Match` → 304;
@@ -484,8 +485,7 @@ Rules:
   `gaugeProfileTagFilterSchema`); the store re-checks it before it reaches
   PostgREST's `cs.{…}` filter. Stored tags are free text today, so tags such
   as `DeFi` are not filterable until they are normalised.
-- Live keys also need `gauge-profiles:read` in the environment's
-  `approved_scopes`; test keys need no scope. Suspended/retired apps → 403
+- No key needs an approved scope. Suspended/retired apps → 403
   `forbidden`; revoked/expired keys → 401 `unauthorized`; a secret key with
   an `Origin` header → 403 `origin_not_allowed`; CIDR miss → 403
   `forbidden`.
